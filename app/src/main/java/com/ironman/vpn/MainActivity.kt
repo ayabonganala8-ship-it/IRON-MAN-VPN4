@@ -49,8 +49,8 @@ class MainActivity : Activity() {
         }
 
         powerBtn = Button(this).apply {
-            text = "⏻"
-            textSize = 70f
+            text = "ON"
+textSize = 36f
             setTextColor(Color.WHITE)
             background = circle(Color.parseColor("#212121"), red)
             setOnClickListener {
