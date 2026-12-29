@@ -1,0 +1,24 @@
+name: Generate WARP
+
+on:
+  workflow_dispatch:
+
+jobs:
+  warp:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download wgcf
+        run: |
+          curl -L -o wgcf https://github.com/ViRb3/wgcf/releases/download/v2.2.22/wgcf_2.2.22_linux_amd64
+          chmod +x wgcf
+
+      - name: Register WARP
+        run: |
+          ./wgcf register --accept-tos
+          ./wgcf generate
+
+      - name: Upload config
+        uses: actions/upload-artifact@v4
+        with:
+          name: WARP-CONFIG
+          path: wgcf-profile.conf
